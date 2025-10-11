@@ -1,11 +1,11 @@
 async function render(){
-    const data = await d3.csv("data/videogames_long.csv");
+    const gameData = await d3.csv("data/videogames_long.csv");
 
     const vlSpec = vl
         .markBar()
-        .data(data)
+        .data(gameData)
         .encode(
-            vl.y().fieldN("platform").sort("-x"),
+            vl.y().fieldN("platform"),
             vl.x().fieldQ("global_sales").aggregate("sum")
         )
         .width("container")
@@ -14,6 +14,7 @@ async function render(){
 
         const view = await vegaEmbed("#view", vlSpec).view;
         view.run();
+
 }
 
 render();
