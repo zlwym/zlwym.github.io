@@ -1,12 +1,12 @@
 async function render(){
-    const gameData = await d3.csv("data/videogames_long.csv");
+    const data = await d3.csv("data/videogames_long.csv");
 
     const vlSpec = vl
         .markBar()
-        .data(gameData)
+        .data(data)
         .encode(
             vl.y().fieldN("platform"),
-            vl.x().fieldQ("global_sales").aggregate("sum")
+            vl.x().fieldQ("global_sales")
         )
         .width("container")
         .height(400)
