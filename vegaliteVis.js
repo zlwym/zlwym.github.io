@@ -1,12 +1,13 @@
 async function render(){
-    const data = await d3.csv("data/videogames_long.csv");
+    const gameData = await d3.csv("data/videogames_long.csv");
 
     const vlSpec = vl
-        .markBar()
-        .data(data)
+        .markCircle()
+        .data(gameData)
         .encode(
-            vl.y().fieldN("platform"),
-            vl.x().fieldQ("global_sales")
+            vl.x().fieldN("platform"),
+            vl.y().fieldN("genre"),
+            vl.size().count("global_sales")
         )
         .width("container")
         .height(400)
