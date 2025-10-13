@@ -9,16 +9,17 @@
 body {
     display: flex;
     justify-content: center;
+    width: 100%;
 }
 
-#view {
+#vis1 {
     width: 100%;
     height: 100%;
     max-width: 800px;
 }
 
-#view2{
+#vis2{
     width: 100%;
     height: 100%;
-    max-width: 800px;
+    max-width:800px;
 }
