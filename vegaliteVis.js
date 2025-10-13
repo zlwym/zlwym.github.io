@@ -1,6 +1,8 @@
 async function render(){
     const gameData = await d3.csv("data/videogames_long.csv");
 
+    // visualization 1
+
     const vlSpec = vl
         .markCircle()
         .data(gameData)
@@ -15,6 +17,8 @@ async function render(){
 
         await vegaEmbed("#vis1", vlSpec)
 
+        // visualization 2
+
         const vlSpec2 = vl
             .markLine()
             .data(gameData)
@@ -28,6 +32,22 @@ async function render(){
             .toSpec();
 
         await vegaEmbed("#vis2", vlSpec2);
+
+        // visualization 3
+
+        const vlSpec3 = vl
+            .markBar()
+            .data(gameData)
+            .encode(
+                vl.x().field("platform"),
+                vl.y().count("global_sales"),
+                vl.color().field("sales_region")
+            )
+            .width("container")
+            .height(400)
+            .toSpec();
+
+            await vegaEmbed("#vis3", vlSpec3)
 
 }
 

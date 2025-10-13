@@ -9,7 +9,6 @@
 body {
     display: flex;
     justify-content: center;
-    width: 100%;
 }
 
 #vis1 {
@@ -22,4 +21,10 @@ body {
     width: 100%;
     height: 100%;
     max-width:800px;
+}
+
+#vis3{
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
 }
