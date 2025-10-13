@@ -1,7 +1,7 @@
 async function render(){
     const gameData = await d3.csv("data/videogames_long.csv");
 
-    const vlSpec = vl
+    const bubbleChart = vl
         .markCircle()
         .data(gameData)
         .encode(
@@ -13,8 +13,23 @@ async function render(){
         .height(400)
         .toSpec();
 
-        const view = await vegaEmbed("#view", vlSpec).view;
+        const view = await vegaEmbed("#view", bubbleChart).view;
         view.run();
+
+    const lineGraph = vl
+        .markLine()
+        .data(gameData)
+        .encode(
+            vl.x().field("year"),
+            vl.y().count("platform"),
+            vl.color().field("genre")
+        )
+        .width("container")
+        .height(400)
+        .toSpec();
+
+        const view2 = await vegaEmbed("#view2", lineGraph).view2;
+        view2.run();
 
 }
 
