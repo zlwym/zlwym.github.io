@@ -44,7 +44,7 @@ async function render(){
                 vl.color().field("sales_region")
             )
             .width("container")
-            .height(400)
+            .height(500)
             .toSpec();
 
             await vegaEmbed("#vis3", vlSpec3)
