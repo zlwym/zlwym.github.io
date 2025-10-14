@@ -54,7 +54,7 @@ async function render(){
                 vl.color().fieldN("sales_region"),
                 vl.tooltip([
                     {title: "Region:", field: "customTooltip"},
-                    {title: "Million Units Sold:", sum: "sales_amount"}
+                    {title: "Million Units Sold:", field: "sales_amount"}
                 ])
             )
             .width("container")
