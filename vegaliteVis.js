@@ -49,12 +49,12 @@ async function render(){
 
             )
             .encode(
-                vl.x().field("platform"),
-                vl.y().count("global_sales"),
-                vl.color().field("sales_region"),
+                vl.x().fieldN("platform").title("Platform"),
+                vl.y().sum("sales_amount").title("Sales"),
+                vl.color().fieldN("sales_region"),
                 vl.tooltip([
                     {title: "Region:", field: "customTooltip"},
-                    {title: "Sales:", count: "global_sales"}
+                    {title: "Million Units Sold:", sum: "sales_amount"}
                 ])
             )
             .width("container")
