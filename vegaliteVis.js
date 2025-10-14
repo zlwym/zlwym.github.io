@@ -38,10 +38,24 @@ async function render(){
         const vlSpec3 = vl
             .markBar()
             .data(gameData)
+            .transform(
+                vl.calculate(
+                    `datum.sales_region === 'jp_sales' ? 'Japan' : 
+                     datum.sales_region === 'eu_sales' ? 'Europe' :
+                     datum.sales_region === 'na_sales' ? 'North America' :
+                     datum.sales_region === 'other_sales' ? 'Other' :
+                     'Category: ' + datum.sales_region`
+                ).as("customTooltip")
+
+            )
             .encode(
                 vl.x().field("platform"),
                 vl.y().count("global_sales"),
-                vl.color().field("sales_region")
+                vl.color().field("sales_region"),
+                vl.tooltip([
+                    {title: "Region:", field: "customTooltip"},
+                    {title: "Sales:", count: "global_sales"}
+                ])
             )
             .width("container")
             .height(500)
