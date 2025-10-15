@@ -9,7 +9,7 @@ async function render(){
         .encode(
             vl.x().fieldN("platform"),
             vl.y().fieldN("genre"),
-            vl.size().count("global_sales")
+            vl.size().sum("sales_amount")
         )
         .width("container")
         .height(400)
@@ -25,7 +25,8 @@ async function render(){
             .encode(
                 vl.x().field("year"),
                 vl.y().count("platform"),
-                vl.color().field("genre")
+                vl.color().field("genre"),
+                vl.tooltip().field("genre")
             )
             .width("container")
             .height(400)
@@ -49,13 +50,12 @@ async function render(){
 
             )
             .encode(
-                vl.x().fieldN("platform").title("Platform"),
+                vl.x().fieldN("platform").title("Platform").sort("-y"),
                 vl.y().sum("sales_amount").title("Sales"),
                 vl.color().fieldN("sales_region"),
                 vl.tooltip([
                     {title: "Region:", field: "customTooltip"},
-                    {title: "Million Units Sold:", field: "sales_amount"}
-                ])
+                ]).sum("sales_amount")
             )
             .width("container")
             .height(500)
