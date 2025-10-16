@@ -1,5 +1,6 @@
 async function render(){
     const gameData = await d3.csv("data/videogames_long.csv");
+    const gameData2 = await d3.csv("data/videogames_wide.csv");
 
     // visualization 1
 
@@ -78,6 +79,55 @@ async function render(){
             .toSpec();
 
             await vegaEmbed("#vis3", vlSpec3)
+
+            // visualization 4
+
+            const vlSpec5 = vl
+            .markLine()
+            .data(gameData2)
+            .encode(
+                vl.x().field("Year"),
+                vl.y().sum("NA_Sales"),
+                vl.color().field("Genre"),
+                vl.tooltip().field("Genre")
+            )
+            .width("container")
+            .height(400)
+            .toSpec();
+
+        await vegaEmbed("#vis5", vlSpec5);
+
+        const vlSpec6 = vl
+            .markLine()
+            .data(gameData2)
+            .encode(
+                vl.x().field("Year"),
+                vl.y().sum("EU_Sales"),
+                vl.color().field("Genre"),
+                vl.tooltip().field("Genre")
+            )
+            .width("container")
+            .height(400)
+            .toSpec();
+
+        await vegaEmbed("#vis6", vlSpec6);
+
+        const vlSpec7 = vl
+            .markLine()
+            .data(gameData2)
+            .encode(
+                vl.x().field("Year"),
+                vl.y().sum("JP_Sales"),
+                vl.color().field("Genre"),
+                vl.tooltip().field("Genre")
+            )
+            .width("container")
+            .height(400)
+            .toSpec();
+
+        await vegaEmbed("#vis7", vlSpec7);
+
+
 
 }
 
