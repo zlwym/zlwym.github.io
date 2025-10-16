@@ -6,11 +6,12 @@ async function render(){
 
     const vlSpec = vl
         .markCircle()
+        .title("Video Game Sales by Genre and Platform")
         .data(gameData)
         .encode(
-            vl.x().fieldN("platform"),
-            vl.y().fieldN("genre"),
-            vl.size().sum("sales_amount"),
+            vl.x().fieldN("platform").title("Platform"),
+            vl.y().fieldN("genre").title("Genre"),
+            vl.size().sum("sales_amount").title("Sales in Millions of Units"),
             vl.tooltip().sum("sales_amount")
         )
         .width("container")
@@ -23,11 +24,12 @@ async function render(){
 
         const vlSpec2 = vl
             .markLine()
+            .title("Video Game Sales by Genre Over Time")
             .data(gameData)
             .encode(
-                vl.x().field("year"),
-                vl.y().sum("sales_amount"),
-                vl.color().field("genre"),
+                vl.x().field("year").title("Year"),
+                vl.y().sum("sales_amount").title("Sales in Millions of Units"),
+                vl.color().field("genre").title("Genre"),
                 vl.tooltip().field("genre")
             )
             .width("container")
@@ -38,11 +40,12 @@ async function render(){
 
         const vlSpec4 = vl
             .markLine()
+            .title("Video Game Sales by Platform Over Time")
             .data(gameData)
             .encode(
-                vl.x().field("year"),
-                vl.y().sum("sales_amount"),
-                vl.color().field("platform"),
+                vl.x().field("year").title("Year"),
+                vl.y().sum("sales_amount").title("Sales in Millions of Units"),
+                vl.color().field("platform").title("Platform"),
                 vl.tooltip().field("platform")
             )
             .width("container")
@@ -55,6 +58,7 @@ async function render(){
 
         const vlSpec3 = vl
             .markBar()
+            .title("Video Game Sales by Platform and Region")
             .data(gameData)
             .transform(
                 vl.calculate(
@@ -63,13 +67,13 @@ async function render(){
                      datum.sales_region === 'na_sales' ? 'North America' :
                      datum.sales_region === 'other_sales' ? 'Other' :
                      'Category: ' + datum.sales_region`
-                ).as("customTooltip")
+                ).as("Region")
 
             )
             .encode(
                 vl.x().fieldN("platform").title("Platform").sort("-y"),
-                vl.y().sum("sales_amount").title("Sales"),
-                vl.color().fieldN("sales_region"),
+                vl.y().sum("sales_amount").title("Sales in Millions of Units"),
+                vl.color().field("Region"),
                 vl.tooltip([
                     {title: "Region:", field: "customTooltip"},
                 ]).sum("sales_amount")
@@ -84,10 +88,11 @@ async function render(){
 
             const vlSpec5 = vl
             .markLine()
+            .title("Video Game Sales in North America by Genre")
             .data(gameData2)
             .encode(
                 vl.x().field("Year"),
-                vl.y().sum("NA_Sales"),
+                vl.y().sum("NA_Sales").title("Sales in Millions of Units"),
                 vl.color().field("Genre"),
                 vl.tooltip().field("Genre")
             )
@@ -99,10 +104,11 @@ async function render(){
 
         const vlSpec6 = vl
             .markLine()
+            .title("Video Game Sales in Europe by Genre")
             .data(gameData2)
             .encode(
                 vl.x().field("Year"),
-                vl.y().sum("EU_Sales"),
+                vl.y().sum("EU_Sales").title("Sales in Millions of Units"),
                 vl.color().field("Genre"),
                 vl.tooltip().field("Genre")
             )
@@ -114,10 +120,11 @@ async function render(){
 
         const vlSpec7 = vl
             .markLine()
+            .title("Video Game Sales in Japan by Genre")
             .data(gameData2)
             .encode(
                 vl.x().field("Year"),
-                vl.y().sum("JP_Sales"),
+                vl.y().sum("JP_Sales").title("Sales in Millions of Units"),
                 vl.color().field("Genre"),
                 vl.tooltip().field("Genre")
             )
