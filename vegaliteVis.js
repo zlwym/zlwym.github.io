@@ -9,7 +9,8 @@ async function render(){
         .encode(
             vl.x().fieldN("platform"),
             vl.y().fieldN("genre"),
-            vl.size().sum("sales_amount")
+            vl.size().sum("sales_amount"),
+            vl.tooltip().sum("sales_amount")
         )
         .width("container")
         .height(400)
@@ -24,7 +25,7 @@ async function render(){
             .data(gameData)
             .encode(
                 vl.x().field("year"),
-                vl.y().count("platform"),
+                vl.y().sum("sales_amount"),
                 vl.color().field("genre"),
                 vl.tooltip().field("genre")
             )
@@ -33,6 +34,21 @@ async function render(){
             .toSpec();
 
         await vegaEmbed("#vis2", vlSpec2);
+
+        const vlSpec4 = vl
+            .markLine()
+            .data(gameData)
+            .encode(
+                vl.x().field("year"),
+                vl.y().sum("sales_amount"),
+                vl.color().field("platform"),
+                vl.tooltip().field("platform")
+            )
+            .width("container")
+            .height(400)
+            .toSpec();
+
+        await vegaEmbed("#vis4", vlSpec4);
 
         // visualization 3
 
