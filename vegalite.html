@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8" />
+
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-lite-api@5.6.0"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-tooltip"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+        <link rel = "stylesheet" href = "styleVegalite.css">
+
+        <script>
+            const options = {
+                config: {
+                    //Vegalite default configuration
+                },
+                init: (view) => {
+                    //Initialize tooltip handler
+                    view.tooltip(new vegaTooltip.Handler().call);
+                },
+                view: {
+                    //View constructor options
+                    //Remove the loader if you don't want to default to vega-datasets
+                    loader: vega.loader({
+                        baseURL: "https://cdn.jsdelivr.net/npm/vega-datasets@2/",
+                    }),
+                    renderer: "canvas",
+                },
+            };
+            //Register vega and vegalite with the API
+            vl.register(vega, vegaLite, options);
+        </script>
+
+        <style>
+
+
+        </style>
+    </head>
+
+    <body>
+        <div id = description>
+            <h1>Your Favourite (and Least Favourite) Video Games, Quantified</h1>
+
+            <h2>Name</h2>
+            <h3>qualitative | nominal</h3>
+            <p>Mario Kart, Super Smash Bros, Wii Sports... any of these ring a bell? This category gives us the title of each video game.</p>
+
+            <h2>Platform</h2>
+            <h3>qualitative | nominal</h3>
+            <p>Your old DS, your new PlayStation, or even your gaming PC. This category tells us gaming platform each video game was released on.</p>
+            <p>The top performing platform is the PS2 at over 1.2 billion units sold while the lowest performing platform is PCFX with 30,000 units sold.</p>
+
+            <h2>Year</h2>
+            <h3>quantitative | temporal</h3>
+            <p>The year of release for each video game.</p>
+
+            <h2>Genre</h2>
+            <h3>qualitative | nominal</h3>
+            <p>There are 12 genres in this dataset: Action, Adventure, Fighting, Miscelaneous, Platform, Puzzle, Racing, Role-Playing, Shooter, Simulation, Sports, and Strategy.</p>
+            <p>The Action genre performed best overall with a sales record of 1.7 billion units sold, while the weakest performing genre was Strategy at 175 million units sold.</p>
+
+            <h2>Publisher</h2>
+            <h3>qualitative | nominal</h3>
+            <p>The company the game is published under.</p>
+            <p>The top publisher is Nintendo with a sales record of nearly 1.8 billion units sold. On the other hand, UIG Entertainment has a sales number of only 10,000 units sold.</p>
+
+            <h2>North American Sales</h2>
+            <h3>quantitative | numerical</h3>
+            <p>Video game sales in North America by million units.</p>
+            <p>Accounting for almost as many sales as Europe, Japan, and other regions combined, 4.3 billion units have been sold in North America.</p>
+            <p>Average: 0.26</p>
+            <p>Median: 0.08</p>
+            <p>Mode: 0.00</p>
+            <p>Maximum: 41.49</p>
+            <p>Minimum: 0.00</p>
+            <p>Standard Deviation: 0.82</p>
+
+            <h2>European Sales</h2>
+            <h3>quantitative | numerical</h3>
+            <p>Video game sales in Europe by million units.</p>
+            <p>Europe has sold 2.4 billion units, coming in second to North America.</p>
+            <p>Average: 0.15</p>
+            <p>Median: 0.02</p>
+            <p>Mode: 0.00</p>
+            <p>Maximum: 29.02</p>
+            <p>Minimum: 0.00</p>
+            <p>Standard Deviation: 0.51</p>
+
+            <h2>Japan Sales</h2>
+            <h3>quantitative | numerical</h3>
+            <p>Video game sales in Japan by million units.</p>
+            <p>Containing only one country, this region accounts for nearly 1.3 billion units in video game sales.</p>
+            <p>Average: 0.08</p>
+            <p>Median: 0.00</p>
+            <p>Mode: 0.00</p>
+            <p>Maximum: 10.22</p>
+            <p>Minimum: 0.00</p>
+            <p>Standard Deviation: 0.31</p>
+
+            <h2>Other Sales</h2>
+            <h3>quantitative | numerical</h3>
+            <p>Video game sales in other regions by million units.</p>
+            <p>We can see North America, Europe, and Japan dominating in video game sales as the rest of the world accounts for 789 million units in sales.</p>
+            <p>Average: 0.05</p>
+            <p>Median: 0.01</p>
+            <p>Mode: 0.00</p>
+            <p>Maximum: 10.57</p>
+            <p>Minimum: 0.00</p>
+            <p>Standard Deviation: 0.19</p>
+
+            <h2>Global Sales</h2>
+            <h3>quantitative | numerical</h3>
+            <p>Total sales made globally by million units.</p>
+            <p>The top selling game globally is Wii sports by a landslide coming in at 82.7 million units sold. Despite its lead ahead of the second best selling game by 42.5 million units, the Sports genre is still second to the Action genre.</p>
+            <p>Average: 0.54</p>
+            <p>Median: 0.17</p>
+            <p>Mode: 0.02</p>
+            <p>Maximum: 82.74</p>
+            <p>Minimum: 0.01</p>
+            <p>Standard Deviation: 1.56</p>
+
+            <h4>Let's have a look at overall sales by genre and platform:</h4>
+
+        </div>
+        <div class = "container">
+            
+             <div id = "vis1"></div>
+             <p>Taking the lead for sales is Action games on PS3. The Y axis gives an idea of trends in platforms, with the most popular being the PS2, X360, PS3, Wii, and DS. We can also see that the Action and Sports genres are a hit. The bottom performers also stand out in this visualization. The platforms WS, TG16, 3DO, GG, and PCFX, and the Strategy and Adventure genres performed the poorest.</p>
+
+             <div id = "vis2"></div>
+             <div id = "vis4"></div>
+             <p>How have video game sales changed for different platforms, genres, and publishers?</p>
+             <p>Starting off in 1980, the Action and Shooter genres were popular early on. The Platform and Puzzle genres picked up later on, later eclipsed in 1996 by Role-Playing. A massive shift in popularity began in 2002 with a spike in popularity for the Action Genre, which remained wildy popular up until its decline in 2013. As well, the Sports genre rose to popularity in 2006 and remained that way until declining after 2009. </p>
+             <p>From the sales data organized by platform, we can see that many gaming platforms rise to popularity upon release and decline shortly after. The first popular gaming platform, 2600, grew in popularity in 1980 before falling off during the rise of 3DO. This was followed by GB, then SNES, and then first PlayStation in 1998 with a jump up to 678.3 million video games sold. Following this was a new record broken by PS2, reaching 847.1 million games sold in 2004. Later came the release of the Wii which reached 841.7 million units of video games sold in 2009. From 2010 to 2013, the X360 and PS3 had the highest video game sales and were finally overtaken by the PS4 in 2015 at 461.2 million games sold. Still, at its peak, the PS2 outperformed any other gaming platform while platforms such as 3DO, GG, and PCFX never really took off globally.</p>
+
+             <div id = "vis3"></div>
+             <p>The top performing platform overall is the PS2 while the pooorest is PCFX. Despite this, North America's preference is for the X360; unsurprising as the X360 is made by Microsoft, an American company. Following this trend, Japan has a preference for the DS, the handheld gaming platform by the Japanese company Nintendo. Europe's favoured gaming platform is the PS3 which comes from the Japanese parent company Sony. All regions outside of North America, Europe, and Japan prefer the PS2. Performing well across all four regions is the PS2 with a global sales record of over 1.2 billion units sold.</p>
+             <p>From this data, we can conclude that Japan is a titan of industry when it comes to releasing popular gaming platforms. We also see that North America and Japan have a preference for platforms hailing from their own regions.</p>
+
+             <div id = vis5></div>
+             <div id = vis6></div>
+             <div id = vis7></div>
+             <p>I wanted to take a closer look at how certain genres performed in the North American, European, and Japanese regions to focus on differences or similarities between what was trending or popular at certain points in time. Across all the data, we can see spikes in sales across each genre when certain games were released and quickly gained and then lost popularity. </p>
+             <p>The North American and European sales data show many similarities, such as Action and Sports as the highest two performing genres. A spike in 2006 for both regions denotes the release of Wii Sports and again in 2009 likely due to Madden NFL 10, NBA 2k10, FIFA 10, and Wii Sports Resort. The Action Genre performed slightly higher in Europe than in North America, peaking in 2013.</p>
+             <P>The Japanese sales data differs drastically from the North American and European data, showing a strong, consistent preference for the Role-Playing genre. This data highlights cultural differences between Japan and other regions.</P>
+
+        </div>
+        <script src = "vegaliteVis.js"></script>
+    </body>
+
+</html>
